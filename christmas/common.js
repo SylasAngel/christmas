@@ -5,6 +5,31 @@
 /**
  *  Lekérjük a tableselectort, és regisztrálunk egy change eseménykezelőt!
  */
+const tabselect = document.getElementById('tableselector')
+tabselect.addEventListener('change',valtoztat)
+
+    function valtoztat(e) {
+        const f = e.target
+        const js = document.getElementById('jssection')
+        const html = document.getElementById('htmlsection')
+    if(f.checked == true)
+    {
+        
+        if(f.value == 'htmlsection')
+        {
+            html.classList.remove('hide')
+            js.classList.add('hide')
+        }
+        if(f.value == 'jssection')
+        {
+            js.classList.remove('hide')
+            html.classList.add('hide')
+        }
+    }
+
+    }
+    
+    
 
 
 
@@ -19,6 +44,14 @@
  * @returns {void}
  */
 function initCheckbox(checkboxElem){
+    changeCheckboxValue(checkboxElem)
+    checkboxElem.addEventListener('change',function(){
+        const target = checkboxElem.target
+        changeCheckboxValue(target)
+
+    })
+    
+
 
 }
 
@@ -35,6 +68,20 @@ function initCheckbox(checkboxElem){
  * @returns {void}
  */
 function changeCheckboxValue(checkbox){
+    const div = checkbox.parentElement()
+    const form = div.parentElement()
+    const mano2 = form.querySelector('#mano2')
+    const muszak2 = form.querySelector('#muszak2')
+    if(checkbox.checked == true)
+    {
+        mano2.value.disabled == false 
+        muszak2.value.disabled == false
+    }
+    else
+    {
+        mano2.value.disabled == true
+        muszak2.value.disabled == true
+    }
 
 }
 
@@ -129,3 +176,5 @@ function mapMuszak(muszakValue){
     console.log(muszakValue);
     return muszakValue;
 }
+
+initCheckbox()

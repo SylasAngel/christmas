@@ -45,8 +45,8 @@ tabselect.addEventListener('change',valtoztat)
  */
 function initCheckbox(checkboxElem){
     changeCheckboxValue(checkboxElem)
-    checkboxElem.addEventListener('change',function(){
-        const target = checkboxElem.target
+    checkboxElem.addEventListener('change',function(e){
+        const target = e.target
         changeCheckboxValue(target)
 
     })
@@ -68,19 +68,19 @@ function initCheckbox(checkboxElem){
  * @returns {void}
  */
 function changeCheckboxValue(checkbox){
-    const div = checkbox.parentElement()
-    const form = div.parentElement()
+    const div = checkbox.parentElement
+    const form = div.parentElement
     const mano2 = form.querySelector('#mano2')
     const muszak2 = form.querySelector('#muszak2')
     if(checkbox.checked == true)
     {
-        mano2.value.disabled == false 
-        muszak2.value.disabled == false
+        mano2.disabled = false 
+        muszak2.disabled =false
     }
     else
     {
-        mano2.value.disabled == true
-        muszak2.value.disabled == true
+        mano2.disabled = true
+        muszak2.disabled = true
     }
 
 }
@@ -116,6 +116,14 @@ function initSelect(arr) {
     const select = getSelectElement();
     select.innerHTML = '';
     createoption(select, "Válassz Manót!"); // ez a függvény még nincs implementálva, görgess lejjebb
+    for(const a of arr)
+    {
+        createoption(select,a.who1,a.who1)
+        if(a.who2 != undefined)
+        {
+            createoption(select,a.who2,a.who2)
+        }
+    }
 }
 
 /**
@@ -127,6 +135,10 @@ function initSelect(arr) {
  * @returns {void}
  */
 function createoption(selectElement, label, value = "") {
+    const option = document.createElement('option')
+    selectElement.appendChild(option)
+    option.innerText = label
+    option.value = value
 
 }
 
@@ -150,12 +162,21 @@ function createoption(selectElement, label, value = "") {
  * @returns {void}
  */
 function createNewElement(obj, form, array) {
+    const select = getSelectElement()
+    if(obj.who1){
+        createoption(select,obj.who1,obj.who1)
+    }
 
+    if(obj.who2)
+    {
+        createoption(select,obj.who2,obj.who2)
+    }
     // ez egy ismerős rész, ehhez nem kell nyúlni
     array.push(obj);
     renderTbody(array);
     form.reset();
     // ismerős rész vége
+    changeCheckboxValue(document.querySelector('#jsform').querySelector('#masodikmano'))
 
 }
 
@@ -173,8 +194,20 @@ function createNewElement(obj, form, array) {
  * @returns {string}
  */
 function mapMuszak(muszakValue){
+    if(muszakValue == 1)
+    {
+        muszakValue = 'Délelőttös'
+    }
+    if(muszakValue == 2)
+    {
+        muszakValue = 'Délutános'
+    }
+    if(muszakValue == 3)
+    {
+        muszakValue = 'Éjszakás'
+    }
     console.log(muszakValue);
     return muszakValue;
 }
 
-initCheckbox()
+initCheckbox(document.querySelector('#jsform').querySelector('#masodikmano'))

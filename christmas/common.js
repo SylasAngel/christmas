@@ -5,29 +5,23 @@
 /**
  *  Lekérjük a tableselectort, és regisztrálunk egy change eseménykezelőt!
  */
-const tabselect = document.getElementById('tableselector')
-tabselect.addEventListener('change',valtoztat)
+const radios = document.querySelectorAll('#tableselector input[type="radio"]');
 
-    function valtoztat(e) {
-        const f = e.target
-        const js = document.getElementById('jssection')
-        const html = document.getElementById('htmlsection')
-    if(f.checked == true)
-    {
-        
-        if(f.value == 'htmlsection')
-        {
-            html.classList.remove('hide')
-            js.classList.add('hide')
-        }
-        if(f.value == 'jssection')
-        {
-            js.classList.remove('hide')
-            html.classList.add('hide')
-        }
-    }
+for (let i = 0; i < radios.length; i++) {
+    radios[i].addEventListener('click', function () {
+        const js = document.getElementById('jssection');
+        const html = document.getElementById('htmlsection');
 
-    }
+        if (this.value === 'htmlsection') {
+            html.classList.remove('hide');
+            js.classList.add('hide');
+        } else if (this.value === 'jssection') {
+            js.classList.remove('hide');
+            html.classList.add('hide');
+        }
+    });
+}
+
     
     
 
@@ -210,4 +204,3 @@ function mapMuszak(muszakValue){
     return muszakValue;
 }
 
-initCheckbox(document.querySelector('#jsform').querySelector('#masodikmano'))
